@@ -36,6 +36,14 @@ describe("production build", () => {
     expect(link.getAttribute("href")).toMatch(/\/assets\/.*\.css$/);
   });
 
+  test("asset urls are relative so the site works from a subpath (GitHub Pages)", () => {
+    const urls = [...document.querySelectorAll("[src], link[href]")].map(
+      (el) => el.getAttribute("src") ?? el.getAttribute("href")
+    );
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(url).not.toMatch(/^\//);
+  });
+
   test("compiled css contains tailwind utility styles", () => {
     const assets = readdirSync(resolve(distDir, "assets"));
     const cssFile = assets.find((f) => f.endsWith(".css"));
@@ -45,6 +53,13 @@ describe("production build", () => {
     expect(css).toContain("font-bold");
     expect(css).toContain("text-center");
     expect(css.length).toBeGreaterThan(100);
+  });
+
+  test("compiled css contains dark mode styles", () => {
+    const assets = readdirSync(resolve(distDir, "assets"));
+    const cssFile = assets.find((f) => f.endsWith(".css"));
+    const css = readFileSync(resolve(distDir, "assets", cssFile), "utf-8");
+    expect(css).toMatch(/:where\(\.dark,\s*\.dark \*\)/);
   });
 
   test("image asset is included in build output", () => {
