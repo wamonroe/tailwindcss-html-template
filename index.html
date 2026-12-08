@@ -1,41 +1,78 @@
 <!doctype html>
-<html class="bg-gray-200">
+<html lang="en" class="bg-gray-200 scheme-light dark:bg-gray-950 dark:scheme-dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Tailwind CSS Template</title>
+    <script>
+      // Apply the saved (or system) theme before the first paint. See src/theme.js.
+      document.documentElement.classList.toggle(
+        "dark",
+        localStorage.getItem("theme") === "dark" ||
+          (!localStorage.getItem("theme") && matchMedia("(prefers-color-scheme: dark)").matches)
+      );
+    </script>
   </head>
 
-  <body>
-    <div class="fixed inset-0 z-10 overflow-y-auto">
-      <div
-        class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center md:block md:p-0"
+  <body class="grid min-h-dvh place-items-center p-4 md:p-8">
+    <button
+      type="button"
+      data-theme-toggle
+      aria-label="Toggle dark mode"
+      class="fixed top-4 right-4 rounded-full p-2 text-gray-600 hover:bg-gray-300 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+    >
+      <!-- Moon: shown in light mode -->
+      <svg
+        class="size-6 dark:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
-        <!-- This element is to trick the browser into centering the contents. -->
-        <span class="hidden md:inline-block md:align-middle md:h-screen" aria-hidden="true"
-          >&#8203;</span
-        >
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+      <!-- Sun: shown in dark mode -->
+      <svg
+        class="hidden size-6 dark:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+        />
+      </svg>
+    </button>
 
-        <div
-          class="inline-block px-4 py-10 overflow-hidden text-left align-bottom transition-all transform bg-white rounded-lg shadow-xl md:my-8 md:align-middle md:max-w-2xl md:w-full md:px-8"
-        >
-          <div>
-            <img src="/src/logo.png" class="w-64 mx-auto" />
-            <div class="mt-8 text-center">
-              <h1 class="font-serif text-3xl font-bold tracking-wide text-gray-900">
-                Tailwind CSS Template
-              </h1>
-              <div class="mt-8 space-y-4">
-                <p class="text-gray-700">
-                  A framework-less, plain-old-HTML template using Tailwind CSS. Use it as a template
-                  for a simple landing page or as a starting point for something more.
-                </p>
-              </div>
-            </div>
-          </div>
+    <main
+      class="w-full max-w-2xl rounded-lg bg-white px-4 py-10 shadow-xl md:px-8 dark:bg-gray-900 dark:shadow-none dark:ring dark:ring-white/10"
+    >
+      <img
+        src="/src/illustration.svg"
+        alt="Illustration of three people moving the HTML, CSS, and JavaScript logos into place"
+        class="mx-auto w-full max-w-sm"
+      />
+      <div class="mt-8 text-center">
+        <h1 class="font-serif text-3xl font-bold tracking-wide text-gray-900 dark:text-white">
+          Tailwind CSS Template
+        </h1>
+        <div class="mt-8 space-y-4">
+          <p class="text-pretty text-gray-700 dark:text-gray-300">
+            A framework-less, plain-old-HTML template using Tailwind CSS. Use it as a template for a
+            simple landing page or as a starting point for something more.
+          </p>
         </div>
       </div>
-    </div>
+    </main>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

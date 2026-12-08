@@ -47,6 +47,13 @@ describe("production build", () => {
     expect(css.length).toBeGreaterThan(100);
   });
 
+  test("compiled css contains dark mode styles", () => {
+    const assets = readdirSync(resolve(distDir, "assets"));
+    const cssFile = assets.find((f) => f.endsWith(".css"));
+    const css = readFileSync(resolve(distDir, "assets", cssFile), "utf-8");
+    expect(css).toMatch(/:where\(\.dark,\s*\.dark \*\)/);
+  });
+
   test("image asset is included in build output", () => {
     const assets = readdirSync(resolve(distDir, "assets"));
     const imgFile = assets.find((f) => /\.(png|jpg|svg)$/.test(f));
